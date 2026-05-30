@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electric Charges & Fields — Revision Module</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=JetBrains+Mono:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --card: #162033;
+    --accent: #38bdf8;
+    --gold: #f59e0b;
+    --green: #34d399;
+    --red: #f87171;
+    --purple: #a78bfa;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --border: #1e3a5f;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    background: radial-gradient(ellipse 80% 60% at 50% -10%, #0e3460 0%, var(--bg) 70%);
+    padding: 60px 40px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(56,189,248,0.08) 0%, transparent 70%);
+    top: -100px; left: 50%; transform: translateX(-50%);
+    animation: pulse 4s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:0.6;transform:translateX(-50%) scale(1)} 50%{opacity:1;transform:translateX(-50%) scale(1.1)} }
+
+  .chapter-tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    opacity: 0.85;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 10px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p {
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 500px;
+    margin: 0 auto 30px;
+  }
+
+  /* QUICK STATS */
+  .stats {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 22px;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* LAYOUT */
+  .container { max-width: 900px; margin: 0 auto; padding: 30px 20px 60px; }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 36px;
+    animation: fadeUp 0.5s ease both;
+  }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  /* CONCEPT CARD */
+  .concept-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 12px;
+    position: relative;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .concept-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 18px rgba(56,189,248,0.07);
+  }
+  .concept-card h4 {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--accent);
+    margin-bottom: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.5px;
+  }
+  .concept-card p {
+    font-size: 14px;
+    color: #94a3b8;
+    line-height: 1.65;
+  }
+  .concept-card .tag {
+    position: absolute;
+    top: 14px; right: 16px;
+    font-size: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* FORMULA BOX */
+  .formula-box {
+    background: #0d1b2e;
+    border: 1px solid #1e3a5f;
+    border-left: 3px solid var(--gold);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 10px 0;
+  }
+  .formula-box .formula {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .formula-box .desc {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* TWO COLUMN */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media(max-width:600px){ .two-col{grid-template-columns:1fr;} }
+
+  /* KEY POINTS */
+  .key-point {
+    display: flex;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(30,58,95,0.5);
+    align-items: flex-start;
+  }
+  .key-point:last-child { border-bottom: none; }
+  .bullet {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-top: 8px;
+    flex-shrink: 0;
+  }
+  .bullet.green { background: var(--green); }
+  .bullet.purple { background: var(--purple); }
+  .bullet.gold { background: var(--gold); }
+  .bullet.red { background: var(--red); }
+  .key-point p { font-size: 14px; color: #94a3b8; }
+  .key-point p strong { color: var(--text); font-weight: 500; }
+
+  /* PROPERTY PILLS */
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pill {
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+  }
+  .pill-blue { background: rgba(56,189,248,0.12); color: var(--accent); border: 1px solid rgba(56,189,248,0.25); }
+  .pill-green { background: rgba(52,211,153,0.12); color: var(--green); border: 1px solid rgba(52,211,153,0.25); }
+  .pill-gold { background: rgba(245,158,11,0.12); color: var(--gold); border: 1px solid rgba(245,158,11,0.25); }
+  .pill-purple { background: rgba(167,139,250,0.12); color: var(--purple); border: 1px solid rgba(167,139,250,0.25); }
+  .pill-red { background: rgba(248,113,113,0.12); color: var(--red); border: 1px solid rgba(248,113,113,0.25); }
+
+  /* COMPARISON TABLE */
+  .comp-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .comp-table th {
+    background: #0d1b2e;
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    padding: 10px 14px;
+    text-align: left;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+  }
+  .comp-table td {
+    padding: 10px 14px;
+    color: #94a3b8;
+    border-bottom: 1px solid rgba(30,58,95,0.4);
+    vertical-align: top;
+  }
+  .comp-table tr:hover td { background: rgba(56,189,248,0.03); }
+  .comp-table td:first-child { color: var(--text); font-weight: 500; }
+
+  /* IMPORTANT ALERT */
+  .alert {
+    background: rgba(245,158,11,0.08);
+    border: 1px solid rgba(245,158,11,0.3);
+    border-radius: 10px;
+    padding: 14px 18px;
+    display: flex;
+    gap: 12px;
+    margin: 12px 0;
+    align-items: flex-start;
+  }
+  .alert-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .alert p { font-size: 13px; color: #fcd34d; line-height: 1.6; }
+  .alert p strong { color: var(--gold); }
+
+  /* FLASHCARD */
+  .flashcard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+  .flashcard {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .flashcard:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .flashcard .q { font-size: 12px; color: var(--muted); margin-bottom: 8px; font-family: 'JetBrains Mono', monospace; }
+  .flashcard .a {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .flashcard .a-text {
+    font-size: 13px;
+    color: var(--green);
+    display: none;
+  }
+  .flashcard.revealed .a { display: none; }
+  .flashcard.revealed .a-text { display: block; }
+
+  /* MNEMONIC */
+  .mnemonic {
+    background: linear-gradient(135deg, rgba(167,139,250,0.08), rgba(56,189,248,0.05));
+    border: 1px solid rgba(167,139,250,0.25);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-top: 10px;
+  }
+  .mnemonic .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--purple);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .mnemonic p { font-size: 14px; color: #c4b5fd; }
+  .mnemonic strong { color: white; }
+
+  /* GAUSS APPLICATIONS */
+  .gauss-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  .gauss-header {
+    background: #0d1b2e;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .gauss-header h5 { font-size: 13px; font-weight: 500; color: var(--text); }
+  .gauss-header .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    background: rgba(255,255,255,0.05);
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+  .gauss-body { padding: 12px 18px; }
+  .gauss-body .formula {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .gauss-body p { font-size: 13px; color: #94a3b8; }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 30px 0;
+  }
+
+  /* Delay animations */
+  .section:nth-child(1){animation-delay:0.05s}
+  .section:nth-child(2){animation-delay:0.10s}
+  .section:nth-child(3){animation-delay:0.15s}
+  .section:nth-child(4){animation-delay:0.20s}
+  .section:nth-child(5){animation-delay:0.25s}
+  .section:nth-child(6){animation-delay:0.30s}
+  .section:nth-child(7){animation-delay:0.35s}
+  .section:nth-child(8){animation-delay:0.40s}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="chapter-tag">Chapter 01 · Class XII Physics</div>
+  <h1>Electric <span>Charges</span><br>and Fields</h1>
+  <p>A complete revision module covering all concepts, formulas, and key distinctions</p>
+  <div class="stats">
+    <div class="stat"><div class="stat-num">8</div><div class="stat-label">Core Topics</div></div>
+    <div class="stat"><div class="stat-num">12</div><div class="stat-label">Key Formulas</div></div>
+    <div class="stat"><div class="stat-num">3</div><div class="stat-label">Gauss Apps</div></div>
+    <div class="stat"><div class="stat-num">23</div><div class="stat-label">Exercises</div></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- SECTION 1: Electric Charge -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(56,189,248,0.12)">⚡</div>
+      <div>
+        <div class="section-num">SECTION 1.2</div>
+        <div class="section-title">Electric Charge</div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <span class="tag">ORIGIN</span>
+      <h4>What is Electric Charge?</h4>
+      <p>A fundamental property of matter. Objects become charged by <strong>transfer of electrons</strong> (not protons, which are fixed in the nucleus). When we say a body is "charged," we mean excess or deficit of charge.</p>
+    </div>
+
+    <div class="two-col">
+      <div class="concept-card">
+        <h4>Positive Charge</h4>
+        <p>Loss of electrons. Example: glass rod rubbed with silk. Convention by Benjamin Franklin.</p>
+      </div>
+      <div class="concept-card">
+        <h4>Negative Charge</h4>
+        <p>Gain of electrons. Example: plastic rod rubbed with cat's fur or silk cloth.</p>
+      </div>
+    </div>
+
+    <div class="alert">
+      <div class="alert-icon">📌</div>
+      <p><strong>Fundamental Rule:</strong> Like charges repel, unlike charges attract. The property that distinguishes the two kinds is called <strong>polarity</strong>.</p>
+    </div>
+
+    <div class="pills">
+      <div class="pill pill-blue">Gold-leaf electroscope detects charge</div>
+      <div class="pill pill-green">Amber → Greek: elektron</div>
+      <div class="pill pill-gold">Thales of Miletus, ~600 BC</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 2: Conductors & Insulators -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(52,211,153,0.12)">🔌</div>
+      <div>
+        <div class="section-num">SECTION 1.3</div>
+        <div class="section-title">Conductors & Insulators</div>
+      </div>
+    </div>
+
+    <table class="comp-table" style="border:1px solid var(--border); border-radius:10px; overflow:hidden;">
+      <tr><th>Property</th><th>Conductors</th><th>Insulators</th></tr>
+      <tr><td>Charge movement</td><td>Electrons move freely</td><td>Electrons tightly bound</td></tr>
+      <tr><td>Charge distribution</td><td>Spreads over entire surface</td><td>Stays at point of contact</td></tr>
+      <tr><td>Examples</td><td>Metals, human body, earth</td><td>Glass, plastic, nylon, wood</td></tr>
+    </table>
+
+    <div class="alert" style="border-color:rgba(167,139,250,0.3); background:rgba(167,139,250,0.06); margin-top:12px;">
+      <div class="alert-icon">💡</div>
+      <p><strong>Semiconductors</strong> form a third category with intermediate resistance (e.g., silicon, germanium).</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 3: Properties of Charge -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(245,158,11,0.12)">⚖️</div>
+      <div>
+        <div class="section-num">SECTION 1.4</div>
+        <div class="section-title">Basic Properties of Electric Charge</div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <span class="tag">PROPERTY 1</span>
+      <h4>Additivity</h4>
+      <p>Charges add algebraically like scalars. Total charge = q₁ + q₂ + q₃ + ... + qₙ. Unlike mass, charge can be positive or negative.</p>
+    </div>
+
+    <div class="concept-card">
+      <span class="tag">PROPERTY 2</span>
+      <h4>Conservation</h4>
+      <p>Total charge of an isolated system is always conserved. Charges are never created or destroyed — only transferred. Even when a neutron converts to a proton + electron, total charge = 0 before and after.</p>
+    </div>
+
+    <div class="concept-card">
+      <span class="tag">PROPERTY 3</span>
+      <h4>Quantisation</h4>
+      <p>All free charges are integral multiples of a basic unit <strong>e</strong>. Charge on any body: q = ne, where n is any integer.</p>
+      <div class="formula-box" style="margin-top:10px;">
+        <div class="formula">q = ne</div>
+        <div class="desc">e = 1.602192 × 10⁻¹⁹ C (elementary charge)</div>
+      </div>
+      <p style="margin-top:8px;">First suggested by Faraday (electrolysis), experimentally demonstrated by <strong>Millikan in 1912</strong>.</p>
+    </div>
+
+    <div class="mnemonic">
+      <div class="label">Memory Aid</div>
+      <p><strong>A-C-Q</strong> — <strong>A</strong>dditivity, <strong>C</strong>onservation, <strong>Q</strong>uantisation — the three pillars of electric charge.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 4: Coulomb's Law -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(248,113,113,0.12)">🔴</div>
+      <div>
+        <div class="section-num">SECTION 1.5</div>
+        <div class="section-title">Coulomb's Law</div>
+      </div>
+    </div>
+
+    <div class="formula-box">
+      <div class="formula">F = (1/4πε₀) · |q₁q₂| / r²</div>
+      <div class="desc">Scalar form — magnitude of force between two point charges</div>
+    </div>
+    <div class="formula-box">
+      <div class="formula">F₂₁ = (1/4πε₀) · (q₁q₂/r²₂₁) · r̂₂₁</div>
+      <div class="desc">Vector form — force on charge q₂ due to q₁</div>
+    </div>
+    <div class="formula-box">
+      <div class="formula">k = 1/4πε₀ ≈ 9 × 10⁹ N m² C⁻²</div>
+      <div class="desc">ε₀ = 8.854 × 10⁻¹² C² N⁻¹ m⁻² (permittivity of free space)</div>
+    </div>
+
+    <div class="key-point">
+      <div class="bullet"></div>
+      <p><strong>Inverse square law</strong> — force varies as 1/r² (same as gravitation)</p>
+    </div>
+    <div class="key-point">
+      <div class="bullet"></div>
+      <p><strong>Valid for point charges</strong> in vacuum; consistent with Newton's 3rd law: F₁₂ = −F₂₁</p>
+    </div>
+    <div class="key-point">
+      <div class="bullet red"></div>
+      <p><strong>Coulomb used a torsion balance</strong> (same device later used by Cavendish for gravitation)</p>
+    </div>
+    <div class="key-point">
+      <div class="bullet gold"></div>
+      <p><strong>Electrical force vs Gravity</strong> between electron-proton: Fe/Fg ≈ 2.4 × 10³⁹ — electrostatics is enormously stronger!</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 5: Superposition & Electric Field -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(167,139,250,0.12)">🌐</div>
+      <div>
+        <div class="section-num">SECTIONS 1.6–1.7</div>
+        <div class="section-title">Superposition & Electric Field</div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <span class="tag">PRINCIPLE</span>
+      <h4>Superposition Principle</h4>
+      <p>The force on a charge due to multiple charges is the <strong>vector sum</strong> of individual forces. Individual forces are unaffected by presence of other charges. No additional multi-body forces arise.</p>
+      <div class="formula-box" style="margin-top:10px;">
+        <div class="formula">F₁ = F₁₂ + F₁₃ + ... + F₁ₙ</div>
+        <div class="desc">Total force on q₁ due to all other charges</div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <span class="tag">DEFINITION</span>
+      <h4>Electric Field</h4>
+      <p>Force experienced per unit positive test charge placed at a point, without disturbing the source charges.</p>
+      <div class="formula-box" style="margin-top:10px;">
+        <div class="formula">E = lim(q→0) F/q = (1/4πε₀) · Q/r² · r̂</div>
+        <div class="desc">SI Unit: N/C (also written as V/m)</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="concept-card">
+        <h4>Source Charge (Q)</h4>
+        <p>Produces the electric field in surrounding space</p>
+      </div>
+      <div class="concept-card">
+        <h4>Test Charge (q)</h4>
+        <p>Made negligibly small so it doesn't disturb Q. Measures the field: F = qE</p>
+      </div>
+    </div>
+
+    <div class="alert">
+      <div class="alert-icon">⚡</div>
+      <p>For <strong>positive</strong> source charge: E points radially <strong>outward</strong>. For <strong>negative</strong> source charge: E points radially <strong>inward</strong>. Field has <strong>spherical symmetry</strong>.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 6: Field Lines & Flux -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(52,211,153,0.12)">〰️</div>
+      <div>
+        <div class="section-num">SECTIONS 1.8–1.9</div>
+        <div class="section-title">Electric Field Lines & Flux</div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <h4>Properties of Field Lines</h4>
+      <div class="key-point">
+        <div class="bullet green"></div>
+        <p>Start from <strong>positive charges</strong>, end at <strong>negative charges</strong> (or at infinity for single charges)</p>
+      </div>
+      <div class="key-point">
+        <div class="bullet green"></div>
+        <p>In a <strong>charge-free region</strong>: continuous curves, no breaks</p>
+      </div>
+      <div class="key-point">
+        <div class="bullet red"></div>
+        <p>Two field lines <strong>never cross</strong> (field would have two directions — absurd)</p>
+      </div>
+      <div class="key-point">
+        <div class="bullet red"></div>
+        <p>Electrostatic field lines do <strong>not form closed loops</strong> (conservative field)</p>
+      </div>
+      <div class="key-point">
+        <div class="bullet gold"></div>
+        <p><strong>Density</strong> of lines indicates strength — closer = stronger field</p>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <h4>Electric Flux</h4>
+      <div class="formula-box">
+        <div class="formula">Δφ = E · ΔS = E ΔS cosθ</div>
+        <div class="desc">θ = angle between E and the area vector ΔS. Unit: N C⁻¹ m²</div>
+      </div>
+      <p style="margin-top:8px; font-size:13px; color:#94a3b8;">For closed surfaces, area vector points <strong>outward</strong> by convention. Flux is zero when E ⊥ ΔS (θ = 90°).</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 7: Electric Dipole -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(245,158,11,0.12)">🔷</div>
+      <div>
+        <div class="section-num">SECTIONS 1.10–1.11</div>
+        <div class="section-title">Electric Dipole</div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <span class="tag">DEFINITION</span>
+      <h4>Dipole Moment</h4>
+      <p>A pair of equal and opposite charges ±q separated by distance 2a. Direction: from −q to +q.</p>
+      <div class="formula-box" style="margin-top:10px;">
+        <div class="formula">p = q × 2a p̂</div>
+        <div class="desc">Magnitude = charge × separation; direction from −q to +q</div>
+      </div>
+    </div>
+
+    <table class="comp-table" style="border:1px solid var(--border); border-radius:10px; overflow:hidden; margin-top:12px;">
+      <tr><th>Location</th><th>Electric Field (r >> a)</th><th>Direction</th></tr>
+      <tr><td>On axis</td><td>E = 2p / 4πε₀r³</td><td>Along p̂ (same as dipole)</td></tr>
+      <tr><td>Equatorial plane</td><td>E = p / 4πε₀r³</td><td>Opposite to p̂</td></tr>
+    </table>
+
+    <div class="alert" style="margin-top:12px;">
+      <div class="alert-icon">📌</div>
+      <p><strong>Key contrast:</strong> Point charge field ∝ 1/r². Dipole field ∝ <strong>1/r³</strong> — falls off faster at large distances.</p>
+    </div>
+
+    <div class="concept-card" style="margin-top:12px;">
+      <h4>Dipole in Uniform Electric Field</h4>
+      <div class="formula-box">
+        <div class="formula">τ = p × E</div>
+        <div class="desc">Torque tends to align p with E. Net force = 0 in uniform field.</div>
+      </div>
+      <p style="margin-top:8px; font-size:13px; color:#94a3b8;">In a <strong>non-uniform</strong> field: net force ≠ 0. If p ∥ E → force in direction of increasing field. Explains why a charged comb attracts uncharged paper (polarisation).</p>
+    </div>
+
+    <div class="pills" style="margin-top:10px;">
+      <div class="pill pill-purple">Polar molecules: H₂O has permanent dipole</div>
+      <div class="pill pill-blue">CO₂, CH₄: zero dipole moment</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 8: Gauss's Law -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(56,189,248,0.12)">🔵</div>
+      <div>
+        <div class="section-num">SECTIONS 1.13–1.14</div>
+        <div class="section-title">Gauss's Law & Applications</div>
+      </div>
+    </div>
+
+    <div class="formula-box" style="border-left-color:var(--accent);">
+      <div class="formula" style="color:var(--accent)">φ = q_enc / ε₀</div>
+      <div class="desc">Total electric flux through any closed surface = total enclosed charge / ε₀</div>
+    </div>
+
+    <div class="key-point" style="margin-top:12px;">
+      <div class="bullet"></div>
+      <p>True for <strong>any closed surface</strong> (Gaussian surface), any shape or size</p>
+    </div>
+    <div class="key-point">
+      <div class="bullet"></div>
+      <p>E on left side (flux) is due to <strong>all charges</strong>; q on right side is only <strong>enclosed charges</strong></p>
+    </div>
+    <div class="key-point">
+      <div class="bullet red"></div>
+      <p>Gaussian surface must <strong>not pass through discrete charges</strong> (E undefined there)</p>
+    </div>
+    <div class="key-point">
+      <div class="bullet gold"></div>
+      <p>Based on <strong>inverse-square</strong> dependence of Coulomb's law — violation → departure from 1/r²</p>
+    </div>
+
+    <!-- Applications -->
+    <div style="margin-top:18px;">
+      <div class="gauss-card">
+        <div class="gauss-header">
+          <span class="num">APP 1</span>
+          <h5>Infinitely Long Straight Wire (linear charge density λ)</h5>
+        </div>
+        <div class="gauss-body">
+          <div class="formula">E = λ / 2πε₀r  (radially outward)</div>
+          <p>Gaussian surface: coaxial cylinder of radius r and length l. Field is radial, ⊥ to wire. Flux through ends = 0.</p>
+        </div>
+      </div>
+
+      <div class="gauss-card">
+        <div class="gauss-header">
+          <span class="num">APP 2</span>
+          <h5>Infinite Plane Sheet (surface charge density σ)</h5>
+        </div>
+        <div class="gauss-body">
+          <div class="formula">E = σ / 2ε₀  (perpendicular to sheet, both sides)</div>
+          <p>Gaussian surface: rectangular box straddling the sheet. E independent of distance from sheet. Flux from curved sides = 0.</p>
+        </div>
+      </div>
+
+      <div class="gauss-card">
+        <div class="gauss-header">
+          <span class="num">APP 3</span>
+          <h5>Uniformly Charged Thin Spherical Shell (total charge q)</h5>
+        </div>
+        <div class="gauss-body">
+          <div class="formula">E = q / 4πε₀r²  (r ≥ R, outside shell)</div>
+          <div class="formula" style="color:var(--green)">E = 0  (r &lt; R, inside shell)</div>
+          <p>Outside: behaves as if all charge concentrated at centre. Inside: zero field — direct consequence of Gauss's law &amp; confirms 1/r² law.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- QUICK RECALL FLASHCARDS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(167,139,250,0.12)">🧠</div>
+      <div>
+        <div class="section-num">QUICK RECALL</div>
+        <div class="section-title">Key Values & Constants</div>
+      </div>
+    </div>
+    <div class="flashcard-grid">
+      <div class="flashcard" onclick="this.classList.toggle('revealed')">
+        <div class="q">Elementary charge e =</div>
+        <div class="a">TAP TO REVEAL</div>
+        <div class="a-text">1.602 × 10⁻¹⁹ C</div>
+      </div>
+      <div class="flashcard" onclick="this.classList.toggle('revealed')">
+        <div class="q">Coulomb constant k =</div>
+        <div class="a">TAP TO REVEAL</div>
+        <div class="a-text">9 × 10⁹ N m² C⁻²</div>
+      </div>
+      <div class="flashcard" onclick="this.classList.toggle('revealed')">
+        <div class="q">Permittivity ε₀ =</div>
+        <div class="a">TAP TO REVEAL</div>
+        <div class="a-text">8.854 × 10⁻¹² C² N⁻¹ m⁻²</div>
+      </div>
+      <div class="flashcard" onclick="this.classList.toggle('revealed')">
+        <div class="q">Unit of electric flux =</div>
+        <div class="a">TAP TO REVEAL</div>
+        <div class="a-text">N C⁻¹ m² (or V m)</div>
+      </div>
+      <div class="flashcard" onclick="this.classList.toggle('revealed')">
+        <div class="q">Electrons in −1C =</div>
+        <div class="a">TAP TO REVEAL</div>
+        <div class="a-text">~6 × 10¹⁸ electrons</div>
+      </div>
+      <div class="flashcard" onclick="this.classList.toggle('revealed')">
+        <div class="q">Fe/Fg (e⁻ & proton) ≈</div>
+        <div class="a">TAP TO REVEAL</div>
+        <div class="a-text">2.4 × 10³⁹</div>
+      </div>
+      <div class="flashcard" onclick="this.classList.toggle('revealed')">
+        <div class="q">Dipole field drops as</div>
+        <div class="a">TAP TO REVEAL</div>
+        <div class="a-text">1/r³ (not 1/r²)</div>
+      </div>
+      <div class="flashcard" onclick="this.classList.toggle('revealed')">
+        <div class="q">Field inside shell =</div>
+        <div class="a">TAP TO REVEAL</div>
+        <div class="a-text">Zero (E = 0)</div>
+      </div>
+    </div>
+    <p style="font-size:12px; color:var(--muted); text-align:center; margin-top:12px; font-family:'JetBrains Mono',monospace;">tap each card to reveal the answer</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- CONTINUOUS CHARGE DISTRIBUTIONS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(52,211,153,0.12)">📐</div>
+      <div>
+        <div class="section-num">SECTION 1.12</div>
+        <div class="section-title">Continuous Charge Distributions</div>
+      </div>
+    </div>
+    <table class="comp-table" style="border:1px solid var(--border); border-radius:10px; overflow:hidden;">
+      <tr><th>Type</th><th>Symbol</th><th>Formula</th><th>Unit</th></tr>
+      <tr><td>Linear</td><td style="color:var(--accent)">λ</td><td>ΔQ = λ Δl</td><td>C/m</td></tr>
+      <tr><td>Surface</td><td style="color:var(--gold)">σ</td><td>ΔQ = σ ΔS</td><td>C/m²</td></tr>
+      <tr><td>Volume</td><td style="color:var(--purple)">ρ</td><td>ΔQ = ρ ΔV</td><td>C/m³</td></tr>
+    </table>
+    <p style="margin-top:10px; font-size:13px; color:#94a3b8;">Charge quantisation is ignored at macroscopic level — treated as continuous, like mass distribution in mechanics.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- EXAM TIPS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(248,113,113,0.12)">🎯</div>
+      <div>
+        <div class="section-num">EXAM FOCUS</div>
+        <div class="section-title">Common Mistakes & Tips</div>
+      </div>
+    </div>
+
+    <div class="concept-card" style="border-color:rgba(248,113,113,0.3)">
+      <h4 style="color:var(--red)">⚠ Common Mistakes</h4>
+      <div class="key-point"><div class="bullet red"></div><p>Confusing <strong>flux</strong> (scalar) with <strong>field lines</strong> — flux depends on angle θ</p></div>
+      <div class="key-point"><div class="bullet red"></div><p>In Gauss's law, E in flux integral is due to <strong>all charges</strong> but q_enc is only charges <strong>inside</strong></p></div>
+      <div class="key-point"><div class="bullet red"></div><p>Dipole field on axis = <strong>2p/4πε₀r³</strong>, equatorial = <strong>p/4πε₀r³</strong> — don't mix up the factor of 2</p></div>
+      <div class="key-point"><div class="bullet red"></div><p>Quantisation of charge is negligible at <strong>macroscopic</strong> level, not microscopic</p></div>
+    </div>
+
+    <div class="concept-card" style="border-color:rgba(52,211,153,0.3); margin-top:10px;">
+      <h4 style="color:var(--green)">✓ High-Yield Points</h4>
+      <div class="key-point"><div class="bullet green"></div><p>1 coulomb = charge flowing in 1s with 1A current — it's an <strong>enormous</strong> charge</p></div>
+      <div class="key-point"><div class="bullet green"></div><p>Electric field is <strong>zero inside</strong> a spherical shell — confirms 1/r² law</p></div>
+      <div class="key-point"><div class="bullet green"></div><p>Coulomb's law consistent with Newton's 3rd law: F₁₂ = −F₂₁</p></div>
+      <div class="key-point"><div class="bullet green"></div><p>Field lines invented by <strong>Faraday</strong> — originally called "lines of force"</p></div>
+      <div class="key-point"><div class="bullet green"></div><p>Net torque on dipole in uniform field: τ = pE sinθ; Net force = 0</p></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  Chapter 1 · Electric Charges & Fields · NCERT Class XII Physics · Reprint 2026-27
+</div>
+
+</body>
+</html>
